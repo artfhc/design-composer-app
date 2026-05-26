@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Type
 
-This is a **static design system package** for ComposerAlgo (a dark-luxury Android finance app). It has no build step, no package manager, and no test runner. All artifacts are plain HTML, CSS, and JSX loaded directly in the browser.
+This is a **static design system package** for Singularity (a dark-luxury Android finance app). It has no build step, no package manager, and no test runner. All artifacts are plain HTML, CSS, and JSX loaded directly in the browser.
 
 ## Running Things
 

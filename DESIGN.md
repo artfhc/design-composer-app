@@ -1,4 +1,4 @@
-# ComposerAlgo Design System
+# Singularity Design System
 
 > Category: Custom · Surface: Android (Jetpack Compose) · Web reference
 
@@ -18,7 +18,7 @@ GlassmorphismCard spec is extracted verbatim from `source_examples/Glassmorphism
 
 ---
 
-ComposerAlgo is the native Android companion for Composer.Trade, an algorithmic investing platform. Traders monitor automated portfolios in real time — total portfolio value, daily P&L, strategy performance, and holdings — through a dark-luxury interface built with Jetpack Compose.
+Singularity is the native Android companion for Composer.Trade, an algorithmic investing platform. Traders monitor automated portfolios in real time — total portfolio value, daily P&L, strategy performance, and holdings — through a dark-luxury interface built with Jetpack Compose.
 
 ---
 
@@ -297,7 +297,7 @@ border-radius: CornerRadiusPill
 
 ## 9. Anti-patterns
 
-Visual patterns this agent must **never** generate for ComposerAlgo:
+Visual patterns this agent must **never** generate for Singularity:
 
 - ❌ Light mode or white/cream/warm beige backgrounds
 - ❌ Any accent color besides Gold500/400/300 (no purple, no blue, no teal, no pink)

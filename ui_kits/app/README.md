@@ -1,6 +1,6 @@
-# ComposerAlgo UI Kit — `ui_kits/app/`
+# Singularity UI Kit — `ui_kits/app/`
 
-Runnable React UI kit for ComposerAlgo's Dashboard screen. Built from Jetpack Compose source patterns (`source_examples/`) and 7 app screenshots (`assets/`).
+Runnable React UI kit for Singularity's Dashboard screen. Built from Jetpack Compose source patterns (`source_examples/`) and 7 app screenshots (`assets/`).
 
 ## Structure
 

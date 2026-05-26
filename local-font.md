@@ -1,4 +1,4 @@
-# Local Font Setup Checklist (ComposerAlgo)
+# Local Font Setup Checklist (Singularity)
 
 ## Goal
 Make typography deterministic by self-hosting brand fonts and routing all surfaces through design tokens.

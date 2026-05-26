@@ -1,5 +1,5 @@
 (function() {
-  var KEY = 'composerAlgo:theme';
+  var KEY = 'singularity:theme';
   var memoryTheme = 'dark';
 
   function safeGetStoredTheme() {

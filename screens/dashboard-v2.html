@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ComposerAlgo — Dashboard</title>
+  <title>Singularity — Dashboard</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="../colors_and_type.css">
   <style>
@@ -512,7 +512,7 @@
   // ── Theme toggle ────────────────────────────────────────────
   var themeBtn = document.getElementById('themeBtn');
   var themeApi = window.ComposerTheme;
-  var THEME_KEY = 'composerAlgo:theme';
+  var THEME_KEY = 'singularity:theme';
 
   function getFallbackTheme() {
     try {
@@ -546,7 +546,7 @@
 
   // Re-sync icon when another tab changes theme
   window.addEventListener('storage', function(e) {
-    if (e.key === 'composerAlgo:theme') syncIcon();
+    if (e.key === 'singularity:theme') syncIcon();
   });
 
   // ── Chip selection ──────────────────────────────────────────

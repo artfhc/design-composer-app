@@ -1,4 +1,4 @@
-# Local-First Font Checklist (ComposerAlgo)
+# Local-First Font Checklist (Singularity)
 
 ## Goal
 - [ ] Make typography deterministic by self-hosting fonts and routing all surfaces through shared tokens.

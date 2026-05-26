@@ -1,14 +1,14 @@
 ---
-name: composeralgods
-description: ComposerAlgo Design System — dark luxury Android finance app (Composer.Trade portfolio tracker). Use when generating UI for ComposerAlgo screens, components, or any Composer.Trade-related interface.
+name: singularityds
+description: Singularity Design System — dark luxury Android finance app (Composer.Trade portfolio tracker). Use when generating UI for Singularity screens, components, or any Composer.Trade-related interface.
 user-invocable: false
 ---
 
-# ComposerAlgo Design System Skill
+# Singularity Design System Skill
 
 ## What's inside
 
-A complete design system package extracted from the ComposerAlgo Android app source code (Jetpack Compose) and 7 app screenshots. Contains:
+A complete design system package extracted from the Singularity Android app source code (Jetpack Compose) and 7 app screenshots. Contains:
 
 - `DESIGN.md` — canonical visual spec with 9 source-backed sections, explicit source file references
 - `colors_and_type.css` — all CSS custom properties (color, type, spacing, radius, component tokens) extracted verbatim from Kotlin sources
@@ -26,7 +26,7 @@ A complete design system package extracted from the ComposerAlgo Android app sou
 
 ## Source context
 
-- **Product:** ComposerAlgo — native Android companion for Composer.Trade algorithmic investing
+- **Product:** Singularity — native Android companion for Composer.Trade algorithmic investing
 - **Platform:** Android (Jetpack Compose), dark-mode only, MVVM / Clean Architecture
 - **Source:** `/Users/arthurfung/source/composer-dashboard/apps/android`
 - **Evidence intake:** `context/local-code/android.md` + `context/local-code/android/files/`
@@ -34,9 +34,9 @@ A complete design system package extracted from the ComposerAlgo Android app sou
 
 ## When to use this skill
 
-- Generating new screens for ComposerAlgo (Android prototype, web preview, design mock)
-- Building components that match the ComposerAlgo visual identity
-- Creating marketing or pitch materials for ComposerAlgo / Composer.Trade
+- Generating new screens for Singularity (Android prototype, web preview, design mock)
+- Building components that match the Singularity visual identity
+- Creating marketing or pitch materials for Singularity / Composer.Trade
 - Any Composer.Trade financial portfolio UI where the dark-luxury aesthetic applies
 
 ## How to use

@@ -1,12 +1,12 @@
-# ComposerAlgo Design System
+# Singularity Design System
 
-A production design system package for **ComposerAlgo** — the native Android companion app for [Composer.Trade](https://composer.trade), an algorithmic investing platform. Extracted from Jetpack Compose source code and 7 app screenshots.
+A production design system package for **Singularity** — the native Android companion app for [Composer.Trade](https://composer.trade), an algorithmic investing platform. Extracted from Jetpack Compose source code and 7 app screenshots.
 
 ---
 
 ## Product Overview
 
-ComposerAlgo is a dark-luxury Android app for monitoring automated Composer.Trade portfolios in real time.
+Singularity is a dark-luxury Android app for monitoring automated Composer.Trade portfolios in real time.
 
 **Primary UI surfaces:**
 - **Dashboard screen** — portfolio value header, daily P&L, interactive area chart (Account P&L / Strategies toggle), time-range selectors (1W/1M/3M/6M/1Y/ALL), stats row, strategy cards stack
@@ -33,7 +33,7 @@ ComposerAlgo is a dark-luxury Android app for monitoring automated Composer.Trad
 ## Package Contents
 
 ```
-ComposerAlgo Design System/
+Singularity Design System/
 ├── DESIGN.md                             ← Canonical visual spec (9 sections, source-backed)
 ├── README.md                             ← This file — reuse guide
 ├── SKILL.md                              ← Agent reuse instructions

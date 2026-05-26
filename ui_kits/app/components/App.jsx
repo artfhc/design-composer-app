@@ -1,4 +1,4 @@
-// App — ComposerAlgo Dashboard UI Kit
+// App — Singularity Dashboard UI Kit
 // Composes: PortfolioHeader, GlassmorphismCard, StrategyCard, HoldingRow, BottomNav
 const AppStyles = {
   shell: { background: 'var(--color-bg)', minHeight: '100vh', color: 'var(--color-on-bg)', fontFamily: 'var(--font-body)', paddingBottom: '80px' },
