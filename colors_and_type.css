@@ -1,0 +1,270 @@
+/*
+ * ComposerAlgo Design System — colors_and_type.css
+ * Source: Color.kt, Type.kt, Theme.kt, Shape.kt, Dimens.kt
+ * Official dual-theme support: dark is primary, light is supported.
+ */
+
+/* ============================================================
+   LOCAL FONT FACES (self-hosted)
+   ============================================================ */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter/woff2/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrains_Mono/woff2/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrains_Mono/woff2/JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrains_Mono/woff2/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   COLOR TOKENS
+   Source: ComposerColors (Color.kt) + DarkColorScheme (Theme.kt)
+   ============================================================ */
+
+:root {
+  /* --- Midnight backgrounds --- */
+  --color-midnight-950: #03050A; /* app background */
+  --color-midnight-900: #0A0F1C; /* surface / bottom nav */
+  --color-midnight-800: #0D1321; /* card container (glassmorphism base) */
+  --color-midnight-700: #141C30; /* elevated surface */
+  --color-midnight-600: #1A2332; /* secondary surface */
+  --color-midnight-500: #252D3D; /* muted surface */
+  --color-midnight-400: #374151; /* border / divider */
+
+  /* --- Gold accents --- */
+  --color-gold-700: #967D12;
+  --color-gold-600: #B8942F;
+  --color-gold-500: #D4AF37; /* primary action, chart lines */
+  --color-gold-400: #E4C158; /* hover / lighter accent */
+  --color-gold-300: #EDD77F; /* onPrimaryContainer highlights */
+
+  /* --- Ivory text --- */
+  --color-ivory-50:  #FAF9F6; /* onBackground — primary text */
+  --color-ivory-100: #F5F3EF; /* onSurface */
+  --color-ivory-200: #E8E4DC; /* secondary text */
+  --color-ivory-300: #D4CFC3; /* tertiary text */
+  --color-ivory-400: #A8A194; /* muted / onSurfaceVariant */
+
+  /* --- Semantic --- */
+  --color-success: #22C55E; /* positive P&L, connected status */
+  --color-error:   #EF4444; /* negative P&L, errors */
+  --color-warning: #F59E0B; /* warnings */
+
+  /* --- Strategy data-series identity (non-interactive only) --- */
+  --series-1: var(--color-gold-500);
+  --series-2: #6366F1;
+  --series-3: #0EA5E9;
+  --series-4: #10B981;
+  --series-5: #F59E0B;
+  --series-6: #A78BFA;
+  --series-7: #F472B6;
+
+  /* --- Utility overlays --- */
+  --color-white-10: rgba(255,255,255,0.10); /* card border / outline */
+  --color-white-5:  rgba(255,255,255,0.05); /* outlineVariant */
+  --color-gold-glow: rgba(212,175,55,0.15); /* chart area fill gradient top */
+  --color-gold-glow-0: rgba(212,175,55,0.00); /* chart area fill gradient bottom */
+
+  /* --- Semantic aliases (MaterialTheme mapping) --- */
+  --color-bg:                var(--color-midnight-950); /* background */
+  --color-surface:           var(--color-midnight-900); /* surface */
+  --color-surface-variant:   var(--color-midnight-800); /* surfaceVariant */
+  --color-on-bg:             var(--color-ivory-50);     /* onBackground */
+  --color-on-surface:        var(--color-ivory-100);    /* onSurface */
+  --color-on-surface-muted:  var(--color-ivory-400);    /* onSurfaceVariant */
+  --color-primary:           var(--color-gold-500);     /* primary */
+  --color-on-primary:        var(--color-midnight-950); /* onPrimary */
+  --color-border:            var(--color-white-10);     /* outline */
+
+  /* ============================================================
+     TYPOGRAPHY TOKENS
+     Source: ComposerTypography + ComposerTypographySet (Type.kt)
+     ============================================================ */
+
+  /* Font stacks
+     Canonical fonts (adopted 2026-05-25): Inter for display + body UI,
+     JetBrains Mono for all financial data values.
+     Cross-platform: available on Google Fonts for web, Android, and iOS.
+     Google Fonts CDN import: Inter (wght@100..900), JetBrains Mono (wght@400;600;700) */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Type scale (sp → rem at 16px base)
+     Source: ComposerTypographySet entries */
+  --text-display-lg:   3rem;    /* 48sp — displayLarge */
+  --text-display-md:   2.5rem;  /* 40sp — displayMedium */
+  --text-display-sm:   2rem;    /* 32sp — displaySmall */
+  --text-headline-lg:  1.75rem; /* 28sp — headlineLarge / Heading */
+  --text-headline-md:  1.5rem;  /* 24sp — headlineMedium */
+  --text-headline-sm:  1.125rem;/* 18sp — headlineSmall */
+  --text-title-lg:     1.375rem;/* 22sp — titleLarge */
+  --text-title-md:     1rem;    /* 16sp — titleMedium */
+  --text-title-sm:     0.875rem;/* 14sp — titleSmall */
+  --text-body-lg:      1rem;    /* 16sp — bodyLarge */
+  --text-body-md:      0.875rem;/* 14sp — bodyMedium */
+  --text-body-sm:      0.8125rem;/* 13sp — bodySmall */
+  --text-label-lg:     0.75rem; /* 12sp — labelLarge */
+  --text-label-md:     0.6875rem;/* 11sp — labelMedium */
+  --text-label-sm:     0.6875rem;/* 11sp — labelSmall */
+
+  /* Line heights */
+  --lh-display-lg:   3.5rem;
+  --lh-display-md:   3rem;
+  --lh-display-sm:   2.5rem;
+  --lh-headline-lg:  2.25rem;
+  --lh-headline-md:  2rem;
+  --lh-headline-sm:  1.5rem;
+  --lh-title-lg:     1.75rem;
+  --lh-body:         1.25rem;
+  --lh-label:        0.875rem;
+
+  /* Font weights */
+  --fw-bold:       700;
+  --fw-semibold:   600;
+  --fw-medium:     500;
+  --fw-normal:     400;
+
+  /* Letter spacing */
+  --ls-display:   -0.03em; /* headings: -0.5sp at 16sp base */
+  --ls-label:      0.0625em; /* labels: 1sp */
+  --ls-mono:       0;
+
+  /* ============================================================
+     SPACING SCALE
+     Source: Dimens.kt, component padding observations from screenshots
+     ============================================================ */
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ============================================================
+     BORDER RADIUS
+     Source: Dimens.kt CornerRadius* values
+     ============================================================ */
+
+  --radius-sm:  4px;  /* CornerRadiusSmall */
+  --radius-md:  8px;  /* CornerRadiusMedium */
+  --radius-lg:  12px; /* CornerRadiusLarge — glassmorphism cards */
+  --radius-xl:  16px; /* CornerRadiusExtraLarge */
+  --radius-pill:20px; /* CornerRadiusPill — time-range chips, tags */
+  --radius-full:9999px; /* full pill — toggle, badges */
+
+  /* ============================================================
+     COMPONENT TOKENS
+     ============================================================ */
+
+  /* GlassmorphismCard (GlassmorphismCard.kt)
+     containerColor = Midnight800 @ 0.6 alpha, border = White10, radius = lg */
+  --card-bg:     rgba(13,19,33,0.60); /* Midnight800 60% */
+  --card-border: var(--color-white-10);
+  --card-radius: var(--radius-lg);
+
+  /* Bottom nav */
+  --nav-height:    96px;  /* phone (compact) */
+  --nav-height-lg: 112px; /* tablet (medium/expanded) */
+  --nav-bg:        var(--color-surface);
+
+  /* Chart */
+  --chart-line:    var(--color-gold-500);
+  --chart-area-hi: var(--color-gold-glow);
+  --chart-area-lo: var(--color-gold-glow-0);
+
+  /* Time-range chip */
+  --chip-active-bg:   var(--color-gold-500);
+  --chip-active-fg:   var(--color-midnight-950);
+  --chip-inactive-bg: transparent;
+  --chip-inactive-fg: var(--color-ivory-400);
+  --chip-radius:      var(--radius-pill);
+
+  /* P&L indicator */
+  --pnl-positive: var(--color-success);
+  --pnl-negative: var(--color-error);
+
+  /* Privacy mask */
+  --privacy-mask-bg: var(--color-midnight-700);
+  --privacy-mask-radius: var(--radius-md);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Typography roles */
+.t-display    { font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-display); }
+.t-heading    { font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-display); }
+.t-body       { font-family: var(--font-body);    font-weight: var(--fw-normal); }
+.t-label      { font-family: var(--font-body);    font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.t-data       { font-family: var(--font-mono);    font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+
+/* Color utilities */
+.fg-primary   { color: var(--color-on-bg); }
+.fg-secondary { color: var(--color-on-surface); }
+.fg-muted     { color: var(--color-on-surface-muted); }
+.fg-gold      { color: var(--color-primary); }
+.fg-positive  { color: var(--color-success); }
+.fg-negative  { color: var(--color-error); }
+
+/* Surface utilities */
+.bg-app       { background-color: var(--color-bg); }
+.bg-surface   { background-color: var(--color-surface); }
+.bg-card      { background-color: var(--card-bg); }
+
+/* Glassmorphism card */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* Light theme semantic alias overrides (official support) */
+[data-theme="light"] {
+  --color-bg: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-variant: #FFFFFF;
+  --color-on-bg: #0A0F1C;
+  --color-on-surface: #0A0F1C;
+  --color-on-surface-muted: #6B6560;
+  --color-primary: #B8942F;
+  --color-on-primary: #03050A;
+  --color-border: rgba(0, 0, 0, 0.10);
+  --card-bg: #FFFFFF;
+  --card-border: rgba(0, 0, 0, 0.10);
+  --nav-bg: #FFFFFF;
+  --chip-inactive-fg: #6B6560;
+}

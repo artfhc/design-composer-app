@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Spacing &amp; Radius</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { background: var(--color-bg); color: var(--color-on-bg); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-primary); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--color-on-surface-muted); margin: 0 0 40px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .canonical-note { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-300); margin: -28px 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section-title { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--color-primary); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 20px; }
+  .section { margin-bottom: 48px; }
+
+  /* Spacing bars */
+  .sp-row { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .sp-bar { background: var(--color-primary); height: 24px; border-radius: 2px; }
+  .sp-label { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-200); min-width: 80px; }
+  .sp-value { font-family: var(--font-mono); font-size: 11px; color: var(--color-on-surface-muted); }
+
+  /* Radius swatches */
+  .radius-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+  .radius-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .radius-box { width: 80px; height: 80px; background: var(--color-midnight-700); border: 1px solid var(--color-white-10); }
+  .radius-label { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-200); text-align: center; }
+  .radius-val { font-family: var(--font-mono); font-size: 10px; color: var(--color-on-surface-muted); text-align: center; }
+
+  /* Density demo */
+  .density-demo { display: flex; flex-direction: column; gap: 2px; }
+  .demo-row { background: var(--color-surface); border: 1px solid var(--color-white-10); border-radius: var(--radius-lg); padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .demo-ticker { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--color-ivory-50); }
+  .demo-name { font-family: var(--font-body); font-size: 0.8125rem; color: var(--color-on-surface-muted); margin-top: 2px; }
+  .demo-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--color-ivory-50); font-variant-numeric: tabular-nums; }
+  .demo-change { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-success); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Spacing &amp; Radius</h1>
+<p class="subtitle">ComposerAlgo · Source: Dimens.kt</p>
+<p class="canonical-note">Canonical preview supports both dark and light themes. Dark is the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Spacing Scale</div>
+  <div class="sp-row"><div class="sp-bar" style="width:4px"></div><div class="sp-label">--space-1</div><div class="sp-value">4px · tight gap, icon spacing</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:8px"></div><div class="sp-label">--space-2</div><div class="sp-value">8px · label gap, chip padding</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:12px"></div><div class="sp-label">--space-3</div><div class="sp-value">12px · card inner gap</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:16px"></div><div class="sp-label">--space-4</div><div class="sp-value">16px · standard padding, row padding</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:20px"></div><div class="sp-label">--space-5</div><div class="sp-value">20px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:24px"></div><div class="sp-label">--space-6</div><div class="sp-value">24px · section gap</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:32px"></div><div class="sp-label">--space-8</div><div class="sp-value">32px · section margin</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:40px"></div><div class="sp-label">--space-10</div><div class="sp-value">40px · large section gap</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:48px"></div><div class="sp-label">--space-12</div><div class="sp-value">48px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:64px"></div><div class="sp-label">--space-16</div><div class="sp-value">64px · page vertical padding</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Border Radius — Source: Dimens.kt CornerRadius*</div>
+  <div class="radius-grid">
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">--radius-sm</div><div class="radius-val">4px · CornerRadiusSmall</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">--radius-md</div><div class="radius-val">8px · CornerRadiusMedium</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-label">--radius-lg</div><div class="radius-val">12px · CornerRadiusLarge · cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-label">--radius-xl</div><div class="radius-val">16px · CornerRadiusExtraLarge</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:20px"></div><div class="radius-label">--radius-pill</div><div class="radius-val">20px · CornerRadiusPill · chips</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">--radius-full</div><div class="radius-val">9999px · badges, toggles</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Density Demo — Holdings Row (16px padding, 12dp gap)</div>
+  <div class="density-demo">
+    <div class="demo-row">
+      <div><div class="demo-ticker">TLT</div><div class="demo-name">iShares Trust · iShares 20+ Year Treasury Bond ETF</div></div>
+      <div style="text-align:right"><div class="demo-val">$28,717.08</div><div class="demo-change">+$209.43 (7.0%)</div></div>
+    </div>
+    <div class="demo-row">
+      <div><div class="demo-ticker">QQQ</div><div class="demo-name">Invesco QQQ Trust Series 1 · Invesco QQQ Trust</div></div>
+      <div style="text-align:right"><div class="demo-val">$39,375.23</div><div class="demo-change" style="color:var(--color-error)">−$0.00 (15.0%)</div></div>
+    </div>
+    <div class="demo-row">
+      <div><div class="demo-ticker">UUP</div><div class="demo-name">Invesco DB US Dollar Index Bullish Fund · Invesco DB</div></div>
+      <div style="text-align:right"><div class="demo-val">$60,975.67</div><div class="demo-change">+$0.00 (0.00%)</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

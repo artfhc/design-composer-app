@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Typography (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .row { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--lx-border); }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--lx-muted); line-height: 1.6; }
+  .meta strong { color: #344054; display: block; margin-bottom: 2px; }
+  .section-head { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: #475467; text-transform: uppercase; letter-spacing: var(--ls-label); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<h1>Typography Scale</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<p class="section-head">Display — Inter</p>
+<div class="row"><div class="meta"><strong>displayLarge</strong>48sp / 3rem</div><div style="font-family:var(--font-display);font-size:3rem;font-weight:700;letter-spacing:-0.03em;line-height:1.17">$418,610.89</div></div>
+<div class="row"><div class="meta"><strong>headlineMedium</strong>24sp / 1.5rem</div><div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-0.03em">QLD For The Long Term</div></div>
+
+<p class="section-head">Data — JetBrains Mono</p>
+<div class="row"><div class="meta"><strong>Data positive</strong>16sp · tabular-nums</div><div style="font-family:var(--font-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-success)">+$12,958.55 (+3.19%)</div></div>
+<div class="row"><div class="meta"><strong>Data negative</strong>16sp · tabular-nums</div><div style="font-family:var(--font-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-error)">−$1,204.33 (−0.31%)</div></div>
+
+<p class="section-head">Body — Inter</p>
+<div class="row"><div class="meta"><strong>bodyMedium</strong>14sp</div><div style="font-family:var(--font-body);font-size:0.875rem;color:#475467">iShares Trust · iShares 20+ Year Treasury Bond ETF</div></div>
+<div class="row"><div class="meta"><strong>labelSmall</strong>11sp uppercase</div><div style="font-family:var(--font-body);font-size:0.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:0.0625em;color:#667085">Dashboard · Strategy · Holdings</div></div>
+</body>
+</html>

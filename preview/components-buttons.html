@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Components</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { background: var(--color-bg); color: var(--color-on-bg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-primary); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--color-on-surface-muted); margin: 0 0 48px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .canonical-note { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-300); margin: -28px 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section { margin-bottom: 48px; }
+  .section-title { font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--color-primary); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 20px; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .label { font-size: 11px; font-family: var(--font-mono); color: var(--color-on-surface-muted); margin-top: 4px; }
+
+  /* TimeRangeChip */
+  .chip { font-family: var(--font-body); font-size: 0.875rem; font-weight: var(--fw-medium); padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; border: none; }
+  .chip-active { background: var(--color-primary); color: var(--color-midnight-950); font-weight: var(--fw-semibold); }
+  .chip-inactive { background: transparent; color: var(--color-on-surface-muted); }
+
+  /* Bottom Nav */
+  .bottom-nav { background: var(--color-surface); display: flex; justify-content: space-around; align-items: center; padding: 12px 0 20px; border-radius: var(--radius-lg); border: 1px solid var(--color-white-10); max-width: 390px; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .nav-icon { font-size: 22px; line-height: 1; }
+  .nav-label { font-size: 10px; font-family: var(--font-body); letter-spacing: 0.04em; }
+  .nav-active { color: var(--color-primary); }
+  .nav-inactive { color: var(--color-on-surface-muted); }
+
+  /* P&L indicators */
+  .pnl-positive { font-family: var(--font-mono); color: var(--color-success); font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+  .pnl-negative { font-family: var(--font-mono); color: var(--color-error); font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+  .privacy-mask { background: var(--color-midnight-700); border-radius: var(--radius-md); display: inline-block; color: transparent; user-select: none; }
+
+  /* Disconnect button */
+  .btn-outline { background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); font-family: var(--font-body); font-size: 1rem; font-weight: var(--fw-medium); padding: 12px 32px; border-radius: var(--radius-pill); cursor: pointer; }
+
+  /* Account card */
+  .account-card { background: var(--color-midnight-800); border-radius: var(--radius-lg); padding: 16px 20px; max-width: 320px; }
+  .account-card.selected { border: 1.5px solid var(--color-gold-600); }
+  .account-card.unselected { border: 1px solid var(--color-white-10); }
+  .account-number { font-family: var(--font-mono); font-size: 1rem; font-weight: var(--fw-semibold); color: var(--color-ivory-50); }
+  .account-type { font-family: var(--font-body); font-size: 0.6875rem; font-weight: var(--fw-medium); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--color-on-surface-muted); margin-top: 2px; }
+
+  /* Status dot */
+  .status-connected { width: 10px; height: 10px; background: var(--color-success); border-radius: 50%; display: inline-block; margin-right: 6px; }
+</style>
+</head>
+<body>
+<h1>Components</h1>
+<p class="subtitle">ComposerAlgo · Core UI Components</p>
+<p class="canonical-note">Canonical preview supports both dark and light themes. Dark is the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">TimeRangeChip — Source: TimeRangeSelector.kt</div>
+  <div class="row">
+    <button class="chip chip-inactive">1W</button>
+    <button class="chip chip-active">1M</button>
+    <button class="chip chip-inactive">3M</button>
+    <button class="chip chip-inactive">6M</button>
+    <button class="chip chip-inactive">1Y</button>
+    <button class="chip chip-inactive">ALL</button>
+  </div>
+  <div class="label">Active: Gold500 fill + Midnight950 text · Inactive: transparent + Ivory400</div>
+</div>
+
+<div class="section">
+  <div class="section-title">P&amp;L Indicators</div>
+  <div class="row">
+    <div>
+      <div style="font-size:0.75rem;color:var(--color-on-surface-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Positive</div>
+      <div class="pnl-positive" style="font-size:1.5rem">+$12,958.55</div>
+      <div class="pnl-positive">(+3.19%)</div>
+    </div>
+    <div style="margin-left:32px">
+      <div style="font-size:0.75rem;color:var(--color-on-surface-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Negative</div>
+      <div class="pnl-negative" style="font-size:1.5rem">−$1,204.33</div>
+      <div class="pnl-negative">(−0.31%)</div>
+    </div>
+    <div style="margin-left:32px">
+      <div style="font-size:0.75rem;color:var(--color-on-surface-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Privacy Masked</div>
+      <div class="privacy-mask" style="font-size:1.5rem;padding:2px 12px;min-width:140px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+      <div class="privacy-mask" style="margin-top:4px;padding:2px 8px;min-width:80px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Bottom Navigation Bar</div>
+  <div class="bottom-nav">
+    <div class="nav-item nav-active">
+      <div class="nav-icon">▦</div>
+      <div class="nav-label">Dashboard</div>
+    </div>
+    <div class="nav-item nav-inactive">
+      <div class="nav-icon">〜</div>
+      <div class="nav-label">Strategy</div>
+    </div>
+    <div class="nav-item nav-inactive">
+      <div class="nav-icon">≡</div>
+      <div class="nav-label">Holdings</div>
+    </div>
+  </div>
+  <div class="label" style="margin-top:8px">Height: 96dp phone / 112dp tablet · Source: Dimens.kt</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Account Cards</div>
+  <div class="row">
+    <div>
+      <div class="account-card selected">
+        <div class="account-number">875648905</div>
+        <div class="account-type">Individual</div>
+      </div>
+      <div class="label">Selected: Gold600 border 1.5dp</div>
+    </div>
+    <div>
+      <div class="account-card unselected">
+        <div class="account-number">123456789</div>
+        <div class="account-type">Margin</div>
+      </div>
+      <div class="label">Unselected: White10 border 1dp</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Actions</div>
+  <div class="row" style="align-items:flex-start">
+    <div>
+      <button class="btn-outline">Disconnect</button>
+      <div class="label">Outlined · Gold border + Gold text · Pill radius</div>
+    </div>
+    <div style="margin-left:32px;display:flex;align-items:center;gap:8px">
+      <span class="status-connected"></span>
+      <span style="font-family:var(--font-body);font-size:1rem;font-weight:500;color:var(--color-ivory-50)">Connected</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Sort Chips — Holdings Screen</div>
+  <div class="row">
+    <button class="chip chip-active" style="font-size:0.8125rem;padding:6px 14px">Allocation ↓</button>
+    <button class="chip chip-inactive" style="font-size:0.8125rem;padding:6px 14px">Value</button>
+    <button class="chip chip-inactive" style="font-size:0.8125rem;padding:6px 14px">Name</button>
+    <button class="chip chip-inactive" style="font-size:0.8125rem;padding:6px 14px">Today</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Glassmorphism</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { background: var(--color-bg); color: var(--color-on-bg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-primary); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--color-on-surface-muted); margin: 0 0 40px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .canonical-note { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-300); margin: -28px 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section { margin-bottom: 48px; }
+  .section-title { font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--color-primary); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 20px; }
+  .label { font-size: 11px; font-family: var(--font-mono); color: var(--color-on-surface-muted); margin-top: 8px; }
+  .cards-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Portfolio value header */
+  .portfolio-header { padding: 20px; }
+  .acct-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .acct-number { font-family: var(--font-mono); font-size: 1rem; font-weight: var(--fw-semibold); color: var(--color-ivory-50); }
+  .acct-type { font-family: var(--font-body); font-size: 0.6875rem; font-weight: var(--fw-medium); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--color-on-surface-muted); }
+  .portfolio-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: var(--fw-bold); color: var(--color-ivory-50); letter-spacing: -0.03em; line-height: 1.1; }
+  .pnl { font-family: var(--font-mono); font-size: 0.875rem; font-weight: var(--fw-semibold); color: var(--color-success); font-variant-numeric: tabular-nums; margin-top: 4px; }
+
+  /* Strategy card */
+  .strategy-card { padding: 16px; min-width: 280px; }
+  .strategy-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .strategy-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; }
+  .strategy-name { font-family: var(--font-display); font-size: 0.875rem; font-weight: var(--fw-semibold); color: var(--color-ivory-100); line-height: 1.3; letter-spacing: -0.01em; }
+  .strategy-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .meta-label { font-family: var(--font-body); font-size: 0.6875rem; color: var(--color-on-surface-muted); text-transform: uppercase; letter-spacing: var(--ls-label); margin-bottom: 2px; }
+  .meta-val { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+
+  /* Holding row card */
+  .holding-row { padding: 16px; display: flex; justify-content: space-between; align-items: center; min-width: 320px; }
+  .holding-left .ticker { font-family: var(--font-mono); font-size: 1rem; font-weight: var(--fw-bold); color: var(--color-ivory-50); }
+  .holding-left .name { font-family: var(--font-body); font-size: 0.75rem; color: var(--color-on-surface-muted); margin-top: 2px; max-width: 200px; }
+  .holding-right { text-align: right; }
+  .holding-right .value { font-family: var(--font-mono); font-size: 1rem; font-weight: var(--fw-semibold); color: var(--color-ivory-50); font-variant-numeric: tabular-nums; }
+  .holding-right .alloc { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-on-surface-muted); font-variant-numeric: tabular-nums; }
+
+  /* Chart placeholder */
+  .chart-placeholder { width: 100%; height: 160px; border-radius: var(--radius-lg); overflow: hidden; position: relative; background: var(--color-midnight-800); }
+  .chart-svg { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<h1>Glassmorphism Cards</h1>
+<p class="subtitle">ComposerAlgo · Source: GlassmorphismCard.kt — Midnight800 @ 60% · White10 border · 12dp radius</p>
+<p class="canonical-note">Canonical preview supports both dark and light themes. Dark is the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Portfolio Value Header</div>
+  <div class="glass-card" style="max-width:380px">
+    <div class="portfolio-header">
+      <div class="acct-row">
+        <div class="acct-number">875648905</div>
+        <div class="acct-type">Individual</div>
+      </div>
+      <div class="portfolio-value">$418,610.89</div>
+      <div class="pnl">+$12,958.55 (+3.19%)</div>
+    </div>
+  </div>
+  <div class="label">displayLarge serif · Success mono · Midnight800@60% card</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Strategy Cards</div>
+  <div class="cards-row">
+    <div class="glass-card">
+      <div class="strategy-card">
+        <div class="strategy-header">
+          <div class="strategy-dot" style="background:#22C55E"></div>
+          <div class="strategy-name">Safe Dips/Rips I 10 Jan 2011 (Invest Copy)</div>
+        </div>
+        <div class="strategy-meta">
+          <div><div class="meta-label">Net Deposit</div><div class="meta-val" style="color:var(--color-ivory-300)">$10,000.00</div></div>
+          <div><div class="meta-label">Today</div><div class="meta-val" style="color:var(--color-success)">+$3.11</div></div>
+          <div><div class="meta-label">Current</div><div class="meta-val" style="color:var(--color-ivory-50)">$14,260.46</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="strategy-card">
+        <div class="strategy-header">
+          <div class="strategy-dot" style="background:#D4AF37"></div>
+          <div class="strategy-name">Volatility Index Black Swan Catcher W/TINA</div>
+        </div>
+        <div class="strategy-meta">
+          <div><div class="meta-label">Net Deposit</div><div class="meta-val" style="color:var(--color-ivory-300)">$10,000.00</div></div>
+          <div><div class="meta-label">Today</div><div class="meta-val" style="color:var(--color-success)">+$55.75</div></div>
+          <div><div class="meta-label">Current</div><div class="meta-val" style="color:var(--color-ivory-50)">$13,214.42</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Holding Rows</div>
+  <div style="display:flex;flex-direction:column;gap:2px;max-width:460px">
+    <div class="glass-card"><div class="holding-row"><div class="holding-left"><div class="ticker">TLT</div><div class="name">iShares 20+ Year Treasury Bond ETF</div></div><div class="holding-right"><div class="value">$28,717.08</div><div class="alloc">7.0%</div></div></div></div>
+    <div class="glass-card"><div class="holding-row"><div class="holding-left"><div class="ticker">QQQ</div><div class="name">Invesco QQQ Trust Series 1</div></div><div class="holding-right"><div class="value">$39,375.23</div><div class="alloc">15.0%</div></div></div></div>
+    <div class="glass-card"><div class="holding-row"><div class="holding-left"><div class="ticker">UUP</div><div class="name">Invesco DB US Dollar Index Bullish Fund</div></div><div class="holding-right"><div class="value">$60,975.67</div><div class="alloc">0.00%</div></div></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Chart Area (Area fill + Gold line)</div>
+  <div style="max-width:380px">
+    <div class="chart-placeholder">
+      <svg class="chart-svg" viewBox="0 0 380 160" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(212,175,55,0.15)"/>
+            <stop offset="100%" stop-color="rgba(212,175,55,0.00)"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,120 L40,100 L80,115 L120,80 L160,90 L200,60 L240,70 L280,40 L320,20 L380,10 L380,160 L0,160 Z" fill="url(#chartGrad)"/>
+        <path d="M0,120 L40,100 L80,115 L120,80 L160,90 L200,60 L240,70 L280,40 L320,20 L380,10" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="380" cy="10" r="5" fill="#D4AF37"/>
+      </svg>
+    </div>
+  </div>
+  <div class="label">Gold500 line · rgba(212,175,55,0.15) area fill · Gold dot at endpoint</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Color Palette (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root {
+    --lx-bg: #f7f8fb;
+    --lx-surface: #ffffff;
+    --lx-fg: #101828;
+    --lx-muted: #667085;
+    --lx-border: rgba(16, 24, 40, 0.12);
+  }
+  body { background: var(--lx-bg); color: var(--lx-fg); font-family: var(--font-body); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section { margin-bottom: 40px; }
+  .section-title { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--lx-muted); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 16px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .swatch { display: flex; flex-direction: column; gap: 8px; min-width: 120px; }
+  .swatch-color { width: 120px; height: 72px; border-radius: var(--radius-lg); border: 1px solid var(--lx-border); background: var(--lx-surface); }
+  .swatch-name { font-family: var(--font-mono); font-size: 11px; color: #344054; }
+  .swatch-hex  { font-family: var(--font-mono); font-size: 11px; color: var(--lx-muted); }
+  .overlay-swatch .swatch-color { display: flex; align-items: center; justify-content: center; background: #e9edf5; }
+  .overlay-inner { width: 80px; height: 44px; border-radius: var(--radius-md); }
+</style>
+</head>
+<body>
+<h1>Color Palette</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Core Tokens on Light Surface</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#03050A"></div><div class="swatch-name">midnight-950</div><div class="swatch-hex">Contrast anchor</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#D4AF37"></div><div class="swatch-name">gold-500</div><div class="swatch-hex">Primary action</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#22C55E"></div><div class="swatch-name">success</div><div class="swatch-hex">Positive P&amp;L</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#EF4444"></div><div class="swatch-name">error</div><div class="swatch-hex">Negative P&amp;L</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#A8A194"></div><div class="swatch-name">ivory-400</div><div class="swatch-hex">Muted text candidate</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Overlay Behavior Check</div>
+  <div class="swatches overlay-swatch">
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(255,255,255,0.10);border:1px solid rgba(16,24,40,0.2)"></div></div><div class="swatch-name">white-10</div><div class="swatch-hex">Needs darker border on light</div></div>
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(255,255,255,0.05);border:1px solid rgba(16,24,40,0.12)"></div></div><div class="swatch-name">white-5</div><div class="swatch-hex">Nearly invisible on light</div></div>
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(212,175,55,0.15)"></div></div><div class="swatch-name">gold-glow</div><div class="swatch-hex">Still readable</div></div>
+  </div>
+</div>
+</body>
+</html>

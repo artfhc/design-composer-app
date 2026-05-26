@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Color Palette</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { background: var(--color-bg); color: var(--color-on-bg); font-family: var(--font-body); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-primary); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--color-on-surface-muted); margin: 0 0 40px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .canonical-note { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-300); margin: -28px 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section { margin-bottom: 40px; }
+  .section-title { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--color-on-surface-muted); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 16px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .swatch { display: flex; flex-direction: column; gap: 8px; min-width: 120px; }
+  .swatch-color { width: 120px; height: 72px; border-radius: var(--radius-lg); border: 1px solid var(--color-white-10); }
+  .swatch-name { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-200); }
+  .swatch-hex  { font-family: var(--font-mono); font-size: 11px; color: var(--color-on-surface-muted); }
+  .overlay-swatch .swatch-color { display: flex; align-items: center; justify-content: center; background: var(--color-midnight-800); }
+  .overlay-inner { width: 80px; height: 44px; border-radius: var(--radius-md); }
+</style>
+</head>
+<body>
+<h1>Color Palette</h1>
+<p class="subtitle">ComposerAlgo · Source: Color.kt · Theme.kt</p>
+<p class="canonical-note">Canonical preview supports both dark and light themes. Dark is the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Midnight Backgrounds</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#03050A"></div><div class="swatch-name">midnight-950</div><div class="swatch-hex">#03050A · App BG</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#0A0F1C"></div><div class="swatch-name">midnight-900</div><div class="swatch-hex">#0A0F1C · Surface</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#0D1321"></div><div class="swatch-name">midnight-800</div><div class="swatch-hex">#0D1321 · Card base</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#141C30"></div><div class="swatch-name">midnight-700</div><div class="swatch-hex">#141C30 · Elevated</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1A2332"></div><div class="swatch-name">midnight-600</div><div class="swatch-hex">#1A2332 · Secondary</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#252D3D"></div><div class="swatch-name">midnight-500</div><div class="swatch-hex">#252D3D · Muted surface</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#374151"></div><div class="swatch-name">midnight-400</div><div class="swatch-hex">#374151 · Border</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Gold Accents</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#967D12"></div><div class="swatch-name">gold-700</div><div class="swatch-hex">#967D12 · Pressed</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#B8942F"></div><div class="swatch-name">gold-600</div><div class="swatch-hex">#B8942F · Container</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#D4AF37"></div><div class="swatch-name">gold-500</div><div class="swatch-hex">#D4AF37 · Primary</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E4C158"></div><div class="swatch-name">gold-400</div><div class="swatch-hex">#E4C158 · Hover</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#EDD77F"></div><div class="swatch-name">gold-300</div><div class="swatch-hex">#EDD77F · Highlight</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Ivory Text</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#FAF9F6"></div><div class="swatch-name">ivory-50</div><div class="swatch-hex">#FAF9F6 · Primary text</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F5F3EF"></div><div class="swatch-name">ivory-100</div><div class="swatch-hex">#F5F3EF · onSurface</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E8E4DC"></div><div class="swatch-name">ivory-200</div><div class="swatch-hex">#E8E4DC · Secondary</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#D4CFC3"></div><div class="swatch-name">ivory-300</div><div class="swatch-hex">#D4CFC3 · Tertiary</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#A8A194"></div><div class="swatch-name">ivory-400</div><div class="swatch-hex">#A8A194 · Muted</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Semantic</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#22C55E"></div><div class="swatch-name">success</div><div class="swatch-hex">#22C55E · Positive P&amp;L</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#EF4444"></div><div class="swatch-name">error</div><div class="swatch-hex">#EF4444 · Negative P&amp;L</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F59E0B"></div><div class="swatch-name">warning</div><div class="swatch-hex">#F59E0B · Warning</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Overlays &amp; Utility</div>
+  <div class="swatches overlay-swatch">
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.10)"></div></div><div class="swatch-name">white-10</div><div class="swatch-hex">rgba(255,255,255,0.10) · Card border</div></div>
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(255,255,255,0.05)"></div></div><div class="swatch-name">white-5</div><div class="swatch-hex">rgba(255,255,255,0.05) · Divider</div></div>
+    <div class="swatch"><div class="swatch-color"><div class="overlay-inner" style="background:rgba(212,175,55,0.15)"></div></div><div class="swatch-name">gold-glow</div><div class="swatch-hex">rgba(212,175,55,0.15) · Chart fill</div></div>
+  </div>
+</div>
+</body>
+</html>

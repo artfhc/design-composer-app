@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Components (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-surface:#fff; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section { margin-bottom: 40px; }
+  .section-title { font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: #475467; text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 16px; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .chip { font-size: 0.875rem; font-weight: var(--fw-medium); padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid var(--lx-border); background: transparent; color: #475467; }
+  .chip-active { background: var(--color-gold-500); color: #1f2937; border-color: var(--color-gold-600); }
+  .card { background: var(--lx-surface); border: 1px solid var(--lx-border); border-radius: var(--radius-lg); padding: 16px 20px; width: 340px; }
+  .ticker { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; }
+  .name { font-size: 0.8125rem; color: var(--lx-muted); margin-top: 2px; }
+  .val { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pnl-plus { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-success); }
+  .btn-outline { background: transparent; border: 1px solid var(--color-gold-600); color: var(--color-gold-700); font-size: 1rem; font-weight: var(--fw-medium); padding: 10px 28px; border-radius: var(--radius-pill); }
+</style>
+</head>
+<body>
+<h1>Components</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">TimeRangeChip</div>
+  <div class="row">
+    <button class="chip">1W</button><button class="chip chip-active">1M</button><button class="chip">3M</button><button class="chip">6M</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Holding Row Card</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+      <div><div class="ticker">TLT</div><div class="name">iShares 20+ Year Treasury Bond ETF</div></div>
+      <div style="text-align:right"><div class="val">$28,717.08</div><div class="pnl-plus">+$209.43 (7.0%)</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Action</div>
+  <button class="btn-outline">Disconnect</button>
+</div>
+</body>
+</html>

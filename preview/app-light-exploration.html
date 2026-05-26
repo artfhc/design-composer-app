@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — App Surface (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-surface:#fff; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 28px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .phone { width: 390px; background: var(--lx-surface); border:1px solid var(--lx-border); border-radius: 20px; padding: 18px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 16px; }
+  .acct { font-family: var(--font-mono); font-size: 12px; color: var(--lx-muted); }
+  .value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; letter-spacing:-0.03em; }
+  .pnl { font-family: var(--font-mono); color: var(--color-success); font-weight: 600; }
+  .card { background:#fff; border:1px solid var(--lx-border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; }
+  .name { font-weight: 600; margin-bottom: 8px; }
+  .meta { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; font-family: var(--font-mono); font-size: 12px; }
+  .label { color: var(--lx-muted); display:block; margin-bottom:2px; font-family: var(--font-body); text-transform:uppercase; letter-spacing:0.05em; font-size:10px; }
+</style>
+</head>
+<body>
+<h1>App Surface</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="phone">
+  <div class="top">
+    <div>
+      <div class="acct">875648905 · Individual</div>
+      <div class="value">$418,610.89</div>
+      <div class="pnl">+$12,958.55 (+3.19%)</div>
+    </div>
+    <div style="font-size:20px;color:#98a2b3;">☰</div>
+  </div>
+  <div class="card">
+    <div class="name">Safe Dips/Rips I 10 Jan 2011</div>
+    <div class="meta">
+      <div><span class="label">Net Deposit</span>$10,000.00</div>
+      <div><span class="label">Today</span><span style="color:var(--color-success)">+$3.11</span></div>
+      <div><span class="label">Current</span>$14,260.46</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="name">Volatility Index Black Swan Catcher</div>
+    <div class="meta">
+      <div><span class="label">Net Deposit</span>$10,000.00</div>
+      <div><span class="label">Today</span><span style="color:var(--color-success)">+$55.75</span></div>
+      <div><span class="label">Current</span>$13,214.42</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Glassmorphism Cards (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-surface:#fff; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 28px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .section { margin-bottom: 30px; }
+  .section-title { font-size: var(--text-label-lg); color: #475467; text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 12px; }
+  .glass-card { background: rgba(255,255,255,0.68); border: 1px solid rgba(16,24,40,0.14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--radius-lg); }
+  .portfolio { padding: 18px; max-width: 420px; }
+  .acct { font-family: var(--font-mono); font-size: 12px; color: var(--lx-muted); margin-bottom: 10px; }
+  .value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; letter-spacing:-0.03em; }
+  .pnl { font-family: var(--font-mono); color: var(--color-success); font-weight: 600; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .holding { padding: 14px; width: 320px; display:flex; justify-content:space-between; align-items:center; }
+</style>
+</head>
+<body>
+<h1>Glassmorphism Cards</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Portfolio Header Card</div>
+  <div class="glass-card portfolio">
+    <div class="acct">875648905 · Individual</div>
+    <div class="value">$418,610.89</div>
+    <div class="pnl">+$12,958.55 (+3.19%)</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Holding Cards</div>
+  <div class="row">
+    <div class="glass-card holding"><div><strong style="font-family:var(--font-mono)">TLT</strong><div style="font-size:12px;color:var(--lx-muted)">iShares 20+ Year Treasury</div></div><div style="font-family:var(--font-mono)">$28,717.08</div></div>
+    <div class="glass-card holding"><div><strong style="font-family:var(--font-mono)">QQQ</strong><div style="font-size:12px;color:var(--lx-muted)">Invesco QQQ Trust</div></div><div style="font-family:var(--font-mono)">$39,375.23</div></div>
+  </div>
+</div>
+</body>
+</html>

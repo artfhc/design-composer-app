@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Spacing Tokens (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; font-family: var(--font-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 28px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: var(--text-label-lg); color: #475467; text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 12px; }
+  .sp-row { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .sp-bar { background: var(--color-gold-500); height: 16px; border-radius:2px; }
+  .sp-label,.sp-value { font-family: var(--font-mono); font-size: 11px; color: var(--lx-muted); }
+  .demo-row { background:#fff; border:1px solid var(--lx-border); border-radius: var(--radius-lg); padding:14px 16px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+</style>
+</head>
+<body>
+<h1>Spacing Tokens</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Spacing Scale Check</div>
+  <div class="sp-row"><div class="sp-bar" style="width:4px"></div><div class="sp-label">--space-1</div><div class="sp-value">4px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:8px"></div><div class="sp-label">--space-2</div><div class="sp-value">8px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:12px"></div><div class="sp-label">--space-3</div><div class="sp-value">12px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:16px"></div><div class="sp-label">--space-4</div><div class="sp-value">16px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:24px"></div><div class="sp-label">--space-6</div><div class="sp-value">24px</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Density Sample</div>
+  <div class="demo-row"><div><strong style="font-family:var(--font-mono)">TLT</strong><div style="font-size:12px;color:var(--lx-muted)">iShares 20+ Year Treasury Bond ETF</div></div><div style="font-family:var(--font-mono)">$28,717.08</div></div>
+  <div class="demo-row"><div><strong style="font-family:var(--font-mono)">QQQ</strong><div style="font-size:12px;color:var(--lx-muted)">Invesco QQQ Trust Series 1</div></div><div style="font-family:var(--font-mono)">$39,375.23</div></div>
+</div>
+</body>
+</html>

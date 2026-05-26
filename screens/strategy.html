@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComposerAlgo — Strategy</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+        /* ── Token aliases (single source: ../colors_and_type.css) ── */
+    :root {
+      --bg: var(--color-bg);
+      --surface: var(--color-surface);
+      --surface-card: var(--card-bg);
+      --fg: var(--color-on-bg);
+      --muted: var(--color-on-surface-muted);
+      --border: var(--color-border);
+      --accent: var(--color-primary);
+      --success: var(--color-success);
+      --error: var(--color-error);
+    }
+
+    /* ── Reset ────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.15s ease;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    /* Spacer to balance the centered title */
+    .header-spacer {
+      width: 44px;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+      transition: color 0.15s ease;
+    }
+
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+      color: var(--muted);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Strategy list ────────────────────────────────────────── */
+    .list-wrap {
+      background-color: var(--surface);
+      flex: 1;
+      transition: background-color 0.15s ease;
+    }
+
+    .strategy-row {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      min-height: 72px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .strategy-row:hover { background-color: var(--bg); }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-right: 14px;
+    }
+
+    .row-info { flex: 1; min-width: 0; }
+
+    .row-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 3px;
+      transition: color 0.15s ease;
+    }
+
+    .row-net {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .row-pnl {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .row-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+      transition: color 0.15s ease;
+    }
+
+    .positive { color: var(--success); }
+    .negative { color: var(--error); }
+    .neutral  { color: var(--muted); }
+
+    /* ── Bottom nav ───────────────────────────────────────────── */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      height: 64px;
+      display: flex;
+      align-items: stretch;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      min-height: 44px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item:hover { color: var(--fg); }
+    .nav-item.active { color: var(--accent); }
+
+    .nav-icon { font-size: 18px; line-height: 1; }
+  </style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-spacer"></div>
+    <span class="page-title">Strategy</span>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">Dark</button>
+  </header>
+
+  <!-- Strategy list -->
+  <div class="list-wrap">
+
+    <!-- Momentum Alpha -->
+    <div class="strategy-row">
+      <span class="dot" style="background-color: var(--series-1);"></span>
+      <div class="row-info">
+        <div class="row-name">Momentum Alpha</div>
+        <div class="row-net">Net Deposit $95,000</div>
+      </div>
+      <div class="row-right">
+        <span class="row-pnl positive">+$847.21</span>
+        <span class="row-value">$124,891</span>
+      </div>
+    </div>
+
+    <!-- Value Rotation -->
+    <div class="strategy-row">
+      <span class="dot" style="background-color: var(--series-2);"></span>
+      <div class="row-info">
+        <div class="row-name">Value Rotation</div>
+        <div class="row-net">Net Deposit $72,000</div>
+      </div>
+      <div class="row-right">
+        <span class="row-pnl negative">&minus;$234.11</span>
+        <span class="row-value">$78,420</span>
+      </div>
+    </div>
+
+    <!-- Tech Sector Growth -->
+    <div class="strategy-row">
+      <span class="dot" style="background-color: var(--series-3);"></span>
+      <div class="row-info">
+        <div class="row-name">Tech Sector Growth</div>
+        <div class="row-net">Net Deposit $38,000</div>
+      </div>
+      <div class="row-right">
+        <span class="row-pnl positive">+$634.22</span>
+        <span class="row-value">$44,521</span>
+      </div>
+    </div>
+
+    <!-- Dividend Income -->
+    <div class="strategy-row">
+      <span class="dot" style="background-color: var(--series-4);"></span>
+      <div class="row-info">
+        <div class="row-name">Dividend Income</div>
+        <div class="row-net">Net Deposit $18,000</div>
+      </div>
+      <div class="row-right">
+        <span class="row-pnl neutral">+$0.00</span>
+        <span class="row-value">$18,420</span>
+      </div>
+    </div>
+
+    <!-- Global Macro -->
+    <div class="strategy-row">
+      <span class="dot" style="background-color: var(--series-5);"></span>
+      <div class="row-info">
+        <div class="row-name">Global Macro</div>
+        <div class="row-net">Net Deposit $12,000</div>
+      </div>
+      <div class="row-right">
+        <span class="row-pnl neutral">&minus;$0.00</span>
+        <span class="row-value">$11,998</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="dashboard-v2.html">
+      <span class="nav-icon">⊞</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item active" href="strategy.html" aria-current="page">
+      <span class="nav-icon">◈</span>
+      <span>Strategy</span>
+    </a>
+    <a class="nav-item" href="holdings.html">
+      <span class="nav-icon">◎</span>
+      <span>Holdings</span>
+    </a>
+  </nav>
+
+</div>
+
+<script>
+  var themeBtn = document.getElementById('themeBtn');
+
+  function syncIcon() {
+    themeBtn.textContent = window.ComposerTheme.get() === 'dark' ? 'Dark' : 'Light';
+  }
+
+  themeBtn.addEventListener('click', function() {
+    window.ComposerTheme.toggle();
+    syncIcon();
+  });
+
+  syncIcon();
+
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'composerAlgo:theme') syncIcon();
+  });
+</script>
+</body>
+</html>

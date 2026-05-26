@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Typography</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { background: var(--color-bg); color: var(--color-on-bg); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-primary); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--color-on-surface-muted); margin: 0 0 48px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .canonical-note { font-family: var(--font-mono); font-size: 11px; color: var(--color-ivory-300); margin: -28px 0 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .row { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--color-white-10); }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-on-surface-muted); line-height: 1.6; }
+  .meta strong { color: var(--color-ivory-300); display: block; margin-bottom: 2px; }
+  .section-head { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: var(--color-primary); text-transform: uppercase; letter-spacing: var(--ls-label); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<h1>Typography Scale</h1>
+<p class="subtitle">ComposerAlgo · Source: Type.kt · ComposerTypographySet</p>
+<p class="canonical-note">Canonical preview supports both dark and light themes. Dark is the primary brand expression.</p>
+
+<p class="section-head">Display — Sans · Inter</p>
+
+<div class="row">
+  <div class="meta"><strong>displayLarge</strong>48sp / 3rem · Bold · −0.03em</div>
+  <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;letter-spacing:-0.03em;color:var(--color-ivory-50);line-height:1.17">$418,610.89</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>displayMedium</strong>40sp / 2.5rem · Bold · −0.03em</div>
+  <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;letter-spacing:-0.03em;color:var(--color-ivory-50);line-height:1.2">$384,634.59</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>headlineLarge</strong>28sp / 1.75rem · Bold · −0.03em</div>
+  <div style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;letter-spacing:-0.03em;color:var(--color-ivory-50)">Accounts</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>headlineMedium</strong>24sp / 1.5rem · Bold · −0.03em</div>
+  <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-0.03em;color:var(--color-ivory-50)">QLD For The Long Term</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>titleLarge</strong>22sp / 1.375rem · Bold</div>
+  <div style="font-family:var(--font-display);font-size:1.375rem;font-weight:700;letter-spacing:-0.03em;color:var(--color-ivory-50)">TLT</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>titleMedium</strong>16sp / 1rem · SemiBold</div>
+  <div style="font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:-0.03em;color:var(--color-ivory-100)">Safe Dips/Rips I 10 Jan 2011 (Invest Copy)</div>
+</div>
+
+<p class="section-head">Data — Monospace · JetBrains Mono</p>
+
+<div class="row">
+  <div class="meta"><strong>Data (custom)</strong>16sp / 1rem · SemiBold · tabular-nums</div>
+  <div style="font-family:var(--font-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-success)">+$12,958.55 (+3.19%)</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>Data negative</strong>16sp · SemiBold · tabular-nums</div>
+  <div style="font-family:var(--font-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-error)">−$1,204.33 (−0.31%)</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>labelMono</strong>11sp · Medium · +0.0625em</div>
+  <div style="font-family:var(--font-mono);font-size:0.6875rem;font-weight:500;letter-spacing:0.0625em;text-transform:uppercase;color:var(--color-on-surface-muted)">INDIVIDUAL · 875648905</div>
+</div>
+
+<p class="section-head">Body — System Sans-serif</p>
+
+<div class="row">
+  <div class="meta"><strong>bodyLarge</strong>16sp / 1rem · Normal</div>
+  <div style="font-family:var(--font-body);font-size:1rem;font-weight:400;color:var(--color-ivory-100)">Portfolio Value</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>bodyMedium</strong>14sp · Normal</div>
+  <div style="font-family:var(--font-body);font-size:0.875rem;font-weight:400;color:var(--color-ivory-300)">iShares Trust · iShares 20+ Year Treasury Bond ETF</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>labelLarge</strong>12sp · Medium · uppercase · +0.0625em</div>
+  <div style="font-family:var(--font-body);font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.0625em;color:var(--color-on-surface-muted)">Current Value · Net Deposit · Today</div>
+</div>
+<div class="row">
+  <div class="meta"><strong>labelSmall</strong>11sp · Medium · uppercase · +0.0625em</div>
+  <div style="font-family:var(--font-body);font-size:0.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:0.0625em;color:var(--color-on-surface-muted)">Dashboard · Strategy · Holdings</div>
+</div>
+</body>
+</html>

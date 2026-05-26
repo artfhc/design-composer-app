@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComposerAlgo — Design System Navigator</title>
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    /* ── Tokens: dual-theme defaults (dark primary) ─────────── */
+    :root {
+      --bg:      #03050A;
+      --surface: #0A0F1C;
+      --fg:      #FAF9F6;
+      --muted:   #A8A194;
+      --border:  rgba(255, 255, 255, 0.10);
+      --accent:  #D4AF37;
+      --hover-bg: rgba(212, 175, 55, 0.05);
+    }
+
+    /* ── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    /* ── Brand header ───────────────────────────────────────── */
+    .brand {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      width: 48px;
+      height: 1px;
+      background-color: var(--border);
+      margin: 0 auto 48px;
+    }
+
+    /* ── Cards grid ─────────────────────────────────────────── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    @media (min-width: 640px) {
+      .cards {
+        flex-direction: row;
+        gap: 16px;
+      }
+    }
+
+    .card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--hover-bg);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+      transition: gap 0.15s ease;
+    }
+
+    .card:hover .card-arrow { gap: 8px; }
+
+    /* ── Footer note ────────────────────────────────────────── */
+    .footer-note {
+      margin-top: 52px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-align: center;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Brand header -->
+  <div class="brand">
+    <div class="brand-wordmark">ComposerAlgo</div>
+    <h1 class="brand-title">Design System<br>Navigator</h1>
+    <p class="brand-sub">Prototype screens for the ComposerAlgo financial app. Click a card to open the screen.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Screen cards -->
+  <div class="cards">
+
+    <a class="card" href="dashboard-v2.html">
+      <div class="card-icon">⊞</div>
+      <div class="card-name">Dashboard</div>
+      <div class="card-desc">Portfolio overview with full-bleed chart, daily P&L, and strategy summary rows.</div>
+      <div class="card-arrow">Open &rarr;</div>
+    </a>
+
+    <a class="card" href="strategy.html">
+      <div class="card-icon">◈</div>
+      <div class="card-name">Strategy</div>
+      <div class="card-desc">Full strategy list with net deposit, today's P&L, and current value per strategy.</div>
+      <div class="card-arrow">Open &rarr;</div>
+    </a>
+
+    <a class="card" href="holdings.html">
+      <div class="card-icon">◎</div>
+      <div class="card-name">Holdings</div>
+      <div class="card-desc">Dense holdings list with ticker, market value, day change, and allocation percentage.</div>
+      <div class="card-arrow">Open &rarr;</div>
+    </a>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">ds-composeralgo &middot; v2 &middot; 2026</div>
+
+</body>
+</html>

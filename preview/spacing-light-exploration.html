@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ComposerAlgo — Spacing & Radius (Light Exploration)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  :root { --lx-bg:#f7f8fb; --lx-fg:#101828; --lx-muted:#667085; --lx-border:rgba(16,24,40,0.12); }
+  body { background: var(--lx-bg); color: var(--lx-fg); margin: 0; padding: 40px; }
+  h1 { font-family: var(--font-display); font-size: var(--text-headline-lg); color: var(--color-gold-700); margin: 0 0 8px; letter-spacing: var(--ls-display); }
+  .subtitle { font-family: var(--font-mono); font-size: var(--text-label-lg); color: var(--lx-muted); margin: 0 0 8px; letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .explore-note { font-family: var(--font-mono); font-size: 11px; color: #7a5e12; margin: 0 0 28px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .section-title { font-family: var(--font-body); font-size: var(--text-label-lg); font-weight: var(--fw-medium); color: #475467; text-transform: uppercase; letter-spacing: var(--ls-label); margin: 0 0 14px; }
+  .section { margin-bottom: 36px; }
+  .sp-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .sp-bar { background: var(--color-gold-500); height: 16px; border-radius: 2px; }
+  .sp-label,.sp-value { font-family: var(--font-mono); font-size: 11px; color: var(--lx-muted); }
+  .radius-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .radius-box { width: 72px; height: 72px; background: #fff; border: 1px solid var(--lx-border); }
+</style>
+</head>
+<body>
+<h1>Spacing &amp; Radius</h1>
+<p class="subtitle">ComposerAlgo · Evaluation Variant</p>
+<p class="explore-note">Light-theme reference preview. Dual-theme support is official; dark remains the primary brand expression.</p>
+
+<div class="section">
+  <div class="section-title">Spacing Scale Check</div>
+  <div class="sp-row"><div class="sp-bar" style="width:4px"></div><div class="sp-label">--space-1</div><div class="sp-value">4px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:8px"></div><div class="sp-label">--space-2</div><div class="sp-value">8px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:12px"></div><div class="sp-label">--space-3</div><div class="sp-value">12px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:16px"></div><div class="sp-label">--space-4</div><div class="sp-value">16px</div></div>
+  <div class="sp-row"><div class="sp-bar" style="width:24px"></div><div class="sp-label">--space-6</div><div class="sp-value">24px</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Radius Check</div>
+  <div class="radius-grid">
+    <div><div class="radius-box" style="border-radius:4px"></div><div class="sp-label">--radius-sm</div></div>
+    <div><div class="radius-box" style="border-radius:8px"></div><div class="sp-label">--radius-md</div></div>
+    <div><div class="radius-box" style="border-radius:12px"></div><div class="sp-label">--radius-lg</div></div>
+    <div><div class="radius-box" style="border-radius:20px"></div><div class="sp-label">--radius-pill</div></div>
+  </div>
+</div>
+</body>
+</html>

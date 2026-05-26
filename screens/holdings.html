@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComposerAlgo — Holdings</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+        /* ── Token aliases (single source: ../colors_and_type.css) ── */
+    :root {
+      --bg: var(--color-bg);
+      --surface: var(--color-surface);
+      --surface-card: var(--card-bg);
+      --fg: var(--color-on-bg);
+      --muted: var(--color-on-surface-muted);
+      --border: var(--color-border);
+      --accent: var(--color-primary);
+      --success: var(--color-success);
+      --error: var(--color-error);
+    }
+
+    /* ── Reset ────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.15s ease;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .header-spacer { width: 44px; }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+      transition: color 0.15s ease;
+    }
+
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+      color: var(--muted);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Sort chips ───────────────────────────────────────────── */
+    .sort-wrap {
+      background-color: var(--surface);
+      padding: 12px 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-wrap::-webkit-scrollbar { display: none; }
+
+    .sort-chips {
+      display: flex;
+      gap: 6px;
+      width: max-content;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--accent); color: var(--fg); }
+
+    .chip.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--color-on-primary);
+    }
+
+    /* ── Holdings list ────────────────────────────────────────── */
+    .holdings-list {
+      background-color: var(--surface);
+      flex: 1;
+      transition: background-color 0.15s ease;
+    }
+
+    .holding-row {
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .holding-row:hover { background-color: var(--bg); }
+
+    /* Left block: ticker + name */
+    .holding-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ticker {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0.02em;
+      transition: color 0.15s ease;
+    }
+
+    .co-name {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s ease;
+    }
+
+    /* Right block: value + change + allocation */
+    .holding-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .value-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .market-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--fg);
+      transition: color 0.15s ease;
+    }
+
+    .day-change {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .alloc {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--muted);
+      min-width: 36px;
+      text-align: right;
+      transition: color 0.15s ease;
+    }
+
+    .positive { color: var(--success); }
+    .negative { color: var(--error); }
+
+    /* ── Bottom nav ───────────────────────────────────────────── */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      height: 64px;
+      display: flex;
+      align-items: stretch;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      min-height: 44px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item:hover { color: var(--fg); }
+    .nav-item.active { color: var(--accent); }
+
+    .nav-icon { font-size: 18px; line-height: 1; }
+  </style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-spacer"></div>
+    <span class="page-title">Holdings</span>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">Dark</button>
+  </header>
+
+  <!-- Sort chips -->
+  <div class="sort-wrap">
+    <div class="sort-chips" id="sortChips">
+      <button class="chip active">All</button>
+      <button class="chip">A–Z</button>
+      <button class="chip">Value ↓</button>
+      <button class="chip">Change ↓</button>
+    </div>
+  </div>
+
+  <!-- Holdings list -->
+  <div class="holdings-list">
+
+    <!-- NVDA -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">NVDA</span>
+        <span class="co-name">Nvidia Corp</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$38,420</span>
+          <span class="day-change positive">+2.84%</span>
+        </div>
+        <span class="alloc">15.5%</span>
+      </div>
+    </div>
+
+    <!-- AAPL -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">AAPL</span>
+        <span class="co-name">Apple Inc</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$22,103</span>
+          <span class="day-change negative">&minus;0.43%</span>
+        </div>
+        <span class="alloc">8.9%</span>
+      </div>
+    </div>
+
+    <!-- MSFT -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">MSFT</span>
+        <span class="co-name">Microsoft</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$19,887</span>
+          <span class="day-change positive">+0.91%</span>
+        </div>
+        <span class="alloc">8.0%</span>
+      </div>
+    </div>
+
+    <!-- GOOGL -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">GOOGL</span>
+        <span class="co-name">Alphabet</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$17,234</span>
+          <span class="day-change positive">+1.22%</span>
+        </div>
+        <span class="alloc">6.9%</span>
+      </div>
+    </div>
+
+    <!-- AMZN -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">AMZN</span>
+        <span class="co-name">Amazon</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$14,521</span>
+          <span class="day-change negative">&minus;0.87%</span>
+        </div>
+        <span class="alloc">5.8%</span>
+      </div>
+    </div>
+
+    <!-- META -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">META</span>
+        <span class="co-name">Meta Platforms</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$12,890</span>
+          <span class="day-change positive">+3.14%</span>
+        </div>
+        <span class="alloc">5.2%</span>
+      </div>
+    </div>
+
+    <!-- TSLA -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">TSLA</span>
+        <span class="co-name">Tesla</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$9,234</span>
+          <span class="day-change negative">&minus;1.56%</span>
+        </div>
+        <span class="alloc">3.7%</span>
+      </div>
+    </div>
+
+    <!-- BRK.B -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">BRK.B</span>
+        <span class="co-name">Berkshire B</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$8,103</span>
+          <span class="day-change positive">+0.23%</span>
+        </div>
+        <span class="alloc">3.3%</span>
+      </div>
+    </div>
+
+    <!-- JPM -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">JPM</span>
+        <span class="co-name">JPMorgan Chase</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$7,445</span>
+          <span class="day-change positive">+0.67%</span>
+        </div>
+        <span class="alloc">3.0%</span>
+      </div>
+    </div>
+
+    <!-- V -->
+    <div class="holding-row">
+      <div class="holding-left">
+        <span class="ticker">V</span>
+        <span class="co-name">Visa Inc</span>
+      </div>
+      <div class="holding-right">
+        <div class="value-block">
+          <span class="market-value">$6,234</span>
+          <span class="day-change negative">&minus;0.11%</span>
+        </div>
+        <span class="alloc">2.5%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="dashboard-v2.html">
+      <span class="nav-icon">⊞</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item" href="strategy.html">
+      <span class="nav-icon">◈</span>
+      <span>Strategy</span>
+    </a>
+    <a class="nav-item active" href="holdings.html" aria-current="page">
+      <span class="nav-icon">◎</span>
+      <span>Holdings</span>
+    </a>
+  </nav>
+
+</div>
+
+<script>
+  var themeBtn = document.getElementById('themeBtn');
+
+  function syncIcon() {
+    themeBtn.textContent = window.ComposerTheme.get() === 'dark' ? 'Dark' : 'Light';
+  }
+
+  themeBtn.addEventListener('click', function() {
+    window.ComposerTheme.toggle();
+    syncIcon();
+  });
+
+  syncIcon();
+
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'composerAlgo:theme') syncIcon();
+  });
+
+  // Sort chip selection
+  document.getElementById('sortChips').addEventListener('click', function(e) {
+    if (e.target.classList.contains('chip')) {
+      document.querySelectorAll('#sortChips .chip').forEach(function(c) { c.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>
