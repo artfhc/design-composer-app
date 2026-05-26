@@ -22,9 +22,7 @@ Singularity is a dark-luxury Android app for monitoring automated Composer.Trade
 
 **Visual identity:** `#03050A` midnight background · `#FAF9F6` ivory text · `#D4AF37` gold accent · glassmorphism cards · JetBrains Mono financial data · dual-theme runtime (dark-primary).
 
-**Source repository:** See `source_examples/` for Kotlin source snapshots and `assets/` for app screenshots.  
-**Screenshots:** `assets/` (7 full-resolution app screenshots)  
-**Preserved assets:** `assets/assets_Screenshot_20260524_231922.png` and 6 other full-resolution screenshots · `source_examples/Color.kt`, `source_examples/Type.kt`, `source_examples/GlassmorphismCard.kt` and 3 more Kotlin source files · local web fonts self-hosted under `assets/fonts/`
+**Source repository:** `source_examples/` for Kotlin source snapshots.
 
 ---
 
@@ -42,8 +40,7 @@ Singularity Design System/
 │   ├── typography-specimens.html         ← Full type scale with real portfolio copy
 │   ├── spacing-tokens.html               ← Spacing scale + radii + density demo
 │   ├── components-buttons.html           ← TimeRangeChip, BottomNav, P&L, chips, cards
-│   ├── glassmorphism.html                ← GlassmorphismCard, PortfolioHeader, StrategyCard, chart
-│   └── brand-assets.html                 ← All 7 app screenshots + brand color chips
+│   └── glassmorphism.html                ← GlassmorphismCard, PortfolioHeader, StrategyCard, chart
 │
 ├── ui_kits/app/                          ← Runnable React UI kit (no build step)
 │   ├── index.html                        ← Runnable React app (Dashboard + privacy mode)
@@ -69,15 +66,6 @@ Singularity Design System/
 │   ├── Dimens.kt                         ← Layout dimensions + spacing
 │   └── GlassmorphismCard.kt             ← Glassmorphism card component
 │
-├── assets/
-│   ├── assets_Screenshot_20260524_231922.png  ← Dashboard screen
-│   ├── assets_Screenshot_20260524_231945.png  ← Account drawer / privacy mode
-│   ├── assets_Screenshot_20260524_232000.png  ← Strategy list
-│   ├── assets_Screenshot_20260524_232011.png  ← Strategy detail (chart)
-│   ├── assets_Screenshot_20260524_232022.png  ← Strategy detail (allocation)
-│   ├── assets_Screenshot_20260524_232035.png  ← Holdings list
-│   └── assets_Screenshot_20260524_232044.png  ← Holding detail (TLT)
-│
 └── context/
     ├── source-context.md                 ← Setup evidence note
     └── local-code/
@@ -96,7 +84,6 @@ Singularity Design System/
 | Spacing | `preview/spacing-tokens.html` | 4px-base spacing bars, border-radius scale from 4px to pill, density demo with real TLT/QQQ/UUP holding rows |
 | Components | `preview/components-buttons.html` | TimeRangeChip (1W/1M active), BottomNav (Dashboard/Strategy/Holdings), P&L positive/negative/masked, account cards (selected/unselected), Disconnect button, sort chips |
 | Glassmorphism | `preview/glassmorphism.html` | GlassmorphismCard specimens: PortfolioValueHeader, 2 StrategyCards, 3 HoldingRows, area chart with gold gradient fill |
-| Brand Assets | `preview/brand-assets.html` | All 7 original app screenshots in dark gallery; brand color swatches (Midnight950, Gold500, Ivory50, Success, Error) |
 
 ---
 
@@ -110,8 +97,7 @@ How to use this package in a new project:
 4. **Run** `ui_kits/app/index.html` in a browser to see the interactive Dashboard with privacy mode toggle.
 5. **Copy** component patterns from `ui_kits/app/components/` — each `.jsx` file is self-contained and browser-runnable with React 18 + Babel.
 6. **Verify** against anti-patterns in `DESIGN.md §9` — dark backgrounds only, gold accent only, mono tabular-nums for all financial data, no CSS box-shadow.
-7. **Check** `assets/` screenshots for visual reference — 7 full-resolution app screens cover all primary UI surfaces.
-8. **Read** `source_examples/` Kotlin source files for authoritative token values when adding new components.
+7. **Read** `source_examples/` Kotlin source files for authoritative token values when adding new components.
 
 ## Alignment Verification
 
