@@ -22,9 +22,7 @@ Singularity is a dark-luxury Android app for monitoring automated Composer.Trade
 
 **Visual identity:** `#03050A` midnight background · `#FAF9F6` ivory text · `#D4AF37` gold accent · glassmorphism cards · JetBrains Mono financial data · dual-theme runtime (dark-primary).
 
-**Source repository:** `/Users/arthurfung/source/composer-dashboard/apps/android`  
-**Key source files:** `app/src/main/java/com/trade/composer/dashboard/ui/theme/`  
-**Evidence intake:** `context/local-code/android.md` · `context/local-code/android/files/` (6 Kotlin snapshots)  
+**Source repository:** See `source_examples/` for Kotlin source snapshots and `assets/` for app screenshots.  
 **Screenshots:** `assets/` (7 full-resolution app screenshots)  
 **Preserved assets:** `assets/assets_Screenshot_20260524_231922.png` and 6 other full-resolution screenshots · `source_examples/Color.kt`, `source_examples/Type.kt`, `source_examples/GlassmorphismCard.kt` and 3 more Kotlin source files · local web fonts self-hosted under `assets/fonts/`
 
@@ -126,6 +124,6 @@ This is the canonical parity check for `preview/`, `screens/`, and `ui_kits/`.
 
 ## Source Repository
 
-Local: `/Users/arthurfung/source/composer-dashboard/apps/android`  
-Theme files: `app/src/main/java/com/trade/composer/dashboard/ui/theme/`  
-Components: `app/src/main/java/com/trade/composer/dashboard/ui/components/`
+**Source repository:** `source_examples/` (Kotlin source snapshots)  
+**Theme files:** `source_examples/Color.kt`, `Type.kt`, `Theme.kt`, `Shape.kt`, `Dimens.kt`  
+**Components:** `source_examples/GlassmorphismCard.kt`
